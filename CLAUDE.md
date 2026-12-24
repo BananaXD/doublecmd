@@ -8,6 +8,8 @@ Double Commander — a cross-platform dual-panel file manager written in Free Pa
 
 ## Build
 
+New machine (Debian/Ubuntu): `./setup.sh` installs the toolchain (FPC, Lazarus ≥ 4.0 — built from source if apt's is older, Qt5 bindings) and runs a full release build; `--deps-only` / `--build-only` do one half.
+
 ```sh
 ./build.sh components                  # build component packages (needed once, and after ./clean.sh)
 lazbuild --ws=qt5 src/doublecmd.lpi    # build the app (this machine uses the qt5 widgetset)
