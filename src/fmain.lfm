@@ -974,7 +974,8 @@ object frmMain: TfrmMain
       Height = 20
       Top = 0
       Width = 84
-      Action = actEdit
+      Action = actCopyFullNamesToClip
+      Caption = 'Copy path'
       Flat = True
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp

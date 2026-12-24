@@ -173,7 +173,12 @@ type
 
 const
   { Default hotkey list version number }
-  hkVersion = 80;
+  hkVersion = 82;
+  // 82 - In "Main" context, "F4" moved from "cm_Edit" to "cm_CopyFullNamesToClip"
+  //      ("Ctrl+Shift+C" still works too; "cm_Edit" has no stock key there now).
+  // 81 - In "Main" context, "Shift+E" for "cm_SortByDate" and "Ctrl+U" for "cm_Copy"
+  //      are now really added (they were skipped because the commands already had
+  //      "Ctrl+F5" and "F5").
   // 80 - In "Main" context, "Shift+F8" moved from "cm_Delete" to "cm_MakeDir"
   //      as well (Del/Shift+Del are the only stock delete keys now).
   // 79 - In "Main" context, "F8" moved from "cm_Delete" to "cm_MakeDir"
@@ -1186,7 +1191,16 @@ begin
                       'Shift+F6','',''],'cm_RenameOnly');
       AddIfNotExists(['F3','','',
                       'Shift+F3','','cursor=1',''], 'cm_View');
-      AddIfNotExists(['F4'],[],'cm_Edit');
+      if HotMan.Version < 82 then
+      begin
+        // F4 now copies the full path; drop the stock F4 -> cm_Edit binding.
+        HMHotKey:= Find(['F4']);
+        if Assigned(HMHotKey) and (HMHotKey.Command = 'cm_Edit') and
+           HMHotKey.SameParams([]) then
+          Remove(HMHotKey);
+      end;
+      AddIfNotExists(['F4','','',
+                      'Ctrl+Shift+C','',''],'cm_CopyFullNamesToClip',['Ctrl+Shift+C'],[]);
       AddIfNotExists(['F5'],[],'cm_Copy');
       AddIfNotExists(['F6'],[],'cm_Rename');
       if HotMan.Version < 80 then
@@ -1280,7 +1294,7 @@ begin
       AddIfNotExists(['Ctrl+S'],[],'cm_QuickSearch');
       AddIfNotExists(['Ctrl+R'],[],'cm_Refresh');
       AddIfNotExists(['Ctrl+T'],[],'cm_NewTab');
-      AddIfNotExists(['Ctrl+U'],[],'cm_Copy');
+      AddIfNotExists(['Ctrl+U'],'cm_Copy',['F5'],[]);
       AddIfNotExists(['Ctrl+W'],[],'cm_CloseTab');
       AddIfNotExists(['Ctrl+F1'],[],'cm_BriefView');
       AddIfNotExists(['Ctrl+F2'],[],'cm_ColumnsView');
@@ -1288,13 +1302,12 @@ begin
       AddIfNotExists(['Ctrl+F4'],[],'cm_SortByExt');
       AddIfNotExists(['Ctrl+F5'],[],'cm_SortByDate');
       AddIfNotExists(['Ctrl+F6'],[],'cm_SortBySize');
-      AddIfNotExists(['Shift+E'],[],'cm_SortByDate');
+      AddIfNotExists(['Shift+E'],'cm_SortByDate',['Ctrl+F5'],[]);
       AddIfNotExists(['Ctrl+Enter'],[],'cm_AddFilenameToCmdLine');
       AddIfNotExists(['Ctrl+Alt+Enter'],[],'cm_ShellExecute');
       AddIfNotExists(['Ctrl+Shift+A'],[],'cm_ShowTabsList');
       AddIfNotExists(['Ctrl+Shift+Alt+A'],[],'cm_AddPathAlias');
       AddIfNotExists(['Ctrl+Shift+B'],[],'cm_FlatViewSel');
-      AddIfNotExists(['Ctrl+Shift+C'],[],'cm_CopyFullNamesToClip');
       AddIfNotExists(['Ctrl+Shift+D'],[],'cm_ConfigDirHotList');
       AddIfNotExists(['Ctrl+Shift+H'],[],'cm_HorizontalFilePanels');
       AddIfNotExists(['Ctrl+Shift+X'],[],'cm_CopyNamesToClip');

@@ -296,7 +296,25 @@ On Windows: `clean.bat` + `build.bat components`, then
     (`cm_Delete`, trash context menu) were removed from `src/fmain.pas`.
     Verified with `--config-dir` on copies of a v78 and a v79 `shortcuts.scf`
     and on an empty dir: all end at Version 80 with the three MkDir keys.
-    Shift+E → `cm_SortByDate` (item 4) was already a default; nothing to do.
+    (Shift+E → `cm_SortByDate` was believed to be a working default here; it
+    was not, see item 19.)
+
+19. **Shift+E and Ctrl+U defaults really registered** (2026-12-24) — `src/uglobs.pas`
+    Items 4 and 11 added a second key with `AddIfNotExists([key],[],cmd)`, which
+    skips any command that already has a hotkey, so `Shift+E` (after `Ctrl+F5`)
+    and `Ctrl+U` (after `F5`) were silently dropped. Both now use the
+    `OldShortcuts` overload: `AddIfNotExists(['Shift+E'],'cm_SortByDate',['Ctrl+F5'],[])`.
+    hkVersion 80 → 81 migrates existing profiles. Verified on a copy of a v80
+    profile, an empty one, and one with Shift+E bound elsewhere (kept as is);
+    a sent Shift+E changed the panel's sort to modification time.
+
+20. **F4 = copy full path** (2026-12-24) — `src/uglobs.pas`, "Main" context:
+    `F4` now runs `cm_CopyFullNamesToClip` (`Ctrl+Shift+C` still does too).
+    hkVersion 81 → 82; the `< 82` migration removes only the stock
+    `F4 → cm_Edit`. `cm_Edit` has no stock main-window key any more; F4 in Find
+    Files and MultiRename is unchanged. Function-key bar `btnF4` in
+    `src/fmain.lfm` uses `actCopyFullNamesToClip`, caption "Copy path".
+    Bindings verified on a v81 profile, an empty one and one with a custom F4.
 
 ## Dropped
 
